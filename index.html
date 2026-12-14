@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#111713">
+    <title>Rasoi Republic | Restaurant & Bar in Majitar</title>
+    <meta name="description" content="Explore Nepali and Chinese dishes, drinks, karaoke and celebrations at Rasoi Republic in Majitar, Rangpo, Sikkim.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="motion.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="#home"><span class="brandmark">R<span>R</span></span><span>Rasoi Republic<small>RESTAURANT &amp; BAR</small></span></a>
+            <nav aria-label="Main navigation"><a href="#story">Our story</a><a href="#menu">Menu</a><a href="#experiences">Experiences</a><a href="#visit">Location</a></nav><a class="pill navbtn" href="#booking">Plan a visit</a></div>
+    </header>
+    <main id="home">
+        <section class="hero" aria-label="Restaurant highlights">
+            <div class="scene"></div>
+            <div class="wrap heroInner">
+                <div class="kicker"><span></span> MAJITAR · RANGPO · SIKKIM</div>
+                <h1><span>A taste of</span><em>the Himalayas.</em></h1>
+                <p id="caption"></p><a class="pill gold" href="#menu">Explore the menu</a>
+                <div class="controls">
+                    <button id="prev" aria-label="Previous slide">‹</button><b id="counter"></b>
+                    <button id="next" aria-label="Next slide">›</button>
+                    <button id="pause" aria-label="Pause slideshow">Ⅱ</button>
+                </div>
+            </div>
+        </section>
+        <section class="wrap booking" id="booking">
+            <div class="bookinghead">
+                <div class="eyebrow">RESERVATIONS &amp; ENQUIRIES</div>
+                <h2>Plan your visit</h2>
+                <p>Tell us what you have in mind. We’ll confirm the details on WhatsApp.</p>
+            </div>
+            <form id="form">
+                <label>Visit type
+                    <select name="Visit type" id="types"></select>
+                </label>
+                <label>Guests
+                    <select name="Guests" id="guests"></select>
+                </label>
+                <label>Date
+                    <input type="date" name="Date" required id="date">
+                </label>
+                <label>Time
+                    <input type="time" name="Time (IST)">
+                </label>
+                <label>Food preference
+                    <select name="Food">
+                        <option>Both veg &amp; non-veg</option>
+                        <option>Vegetarian</option>
+                        <option>Non-vegetarian</option>
+                    </select>
+                </label>
+                <label>Drinks
+                    <select name="Drinks">
+                        <option>Undecided</option>
+                        <option>Yes, include drinks</option>
+                        <option>No drinks</option>
+                    </select>
+                </label>
+                <button class="pill gold send"><i class="bi bi-whatsapp"></i> Enquire on WhatsApp</button>
+            </form>
+        </section>
+        <section class="gallery" aria-label="Food and drink gallery">
+            <div class="food-track"></div>
+        </section>
+        <section class="wrap split" id="story">
+            <div class="photo" role="img" aria-label="A selection from the kitchen"></div>
+            <article>
+                <div class="eyebrow">OUR STORY</div>
+                <h2>A table in Majitar.</h2>
+                <p>Pull up a chair at Rasoi Republic, our restaurant and bar in Majitar, Rangpo. Come for breakfast, settle in over a Thakali platter or share a plate of chowmein with friends.</p>
+                <p>As evening draws in, the drinks come out and the karaoke mic is yours.</p>
+            </article>
+        </section>
+        <section id="menu" class="menu">
+            <div class="wrap">
+                <div class="eyebrow">FOOD &amp; DRINK</div>
+                <h2>On the menu</h2>
+                <div id="tabs" aria-label="Menu categories"></div>
+                <div id="items"></div>
+            </div>
+        </section>
+        <section class="wrap" id="experiences">
+            <div class="eyebrow">AT RASOI REPUBLIC</div>
+            <h2>More than a meal.</h2>
+            <div class="experiences"></div>
+        </section>
+        <section class="note">
+            <div class="wrap">
+                <div class="eyebrow">FROM THE OWNER</div>
+                <blockquote>“Whether you’re here for a quiet breakfast or a birthday with the whole family, I hope you’ll pull up a chair and feel at home.”</blockquote>
+                <p id="signature"></p>
+            </div>
+        </section>
+    </main>
+    <footer id="visit" class="wrap">
+        <div>
+            <div class="eyebrow">FIND US</div>
+            <h2>Visit Rasoi Republic</h2>
+            <p id="address"></p><a id="directions">View highway area on Google Maps</a>
+            <p><a href="tel:+917584060563">+91 75840 60563</a></p>
+        </div>
+        <iframe id="map" title="Majitar highway area map" loading="lazy"></iframe><small>© <span id="year"></span> Rasoi Republic. Designed and developed by Sagar Adhikari, Software Developer · <a href="tel:+917584060563">7584060563</a></small></footer>
+</body>
+
+</html>
