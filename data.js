@@ -15,7 +15,7 @@ const restaurant = {
       ["Momo", "Dumplings to share with a side of spicy chutney."],
       ["Chowmein", "Wok-tossed noodles in vegetarian and non-vegetarian options."],
       ["Tandoori", "Smoky, spiced favourites from the tandoor."],
-      ["Sakewa", "Nepali-style seasoned grilled bites for the table."],
+      ["Sekuwa", "Nepali-style seasoned grilled bites for the table."],
       ["Vegetarian dishes", "Ask the kitchen about today’s vegetable dishes and sides."]
     ],
     "Bar": [["Beer","Ask about the beers available today."],["Brandy","Explore the bar’s brandy selection."],["Whisky","Enquire about available pours."],["Vodka","Ask about vodka and mixers."],["Cocktails","Find a mix to match your evening."]],
