@@ -12,8 +12,35 @@ $('#form').onsubmit=e=>{
  const form=e.currentTarget, data=new FormData(form);
  const when=new Date(data.get('Date')+'T'+data.get('Time (IST)')+':00+05:30');
  if(when<=new Date()){const input=form.elements['Time (IST)'];input.setCustomValidity('Please choose a future date and time in Sikkim.');input.reportValidity();input.setCustomValidity('');return;}
- const lines=Array.from(data,([key,value])=>key+': '+value);
- location.assign(wa(['Hello Rasoi Republic, I’d like to enquire about a visit.','',...lines,'','Please confirm availability and share the details.'].join('\n')));
+const lines = Array.from(data, ([key, value]) => {
+    if ((key === 'Date' || key === 'Time (IST)') && !value?.trim()) {
+        return null;
+    }
+
+    if (key === 'Date') {
+        const date = new Date(value + 'T00:00:00');
+        value = new Intl.DateTimeFormat('en-IN', {
+            day: 'numeric',
+            month: 'long',
+            weekday: 'long'
+        }).format(date);
+    }
+
+    if (key === 'Time (IST)') {
+        const [hours, minutes] = value.split(':');
+        const date = new Date();
+        date.setHours(hours, minutes);
+
+        value = date.toLocaleTimeString('en-IN', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
+    }
+
+    return key + ': ' + value;
+}).filter(Boolean);
+ location.assign(wa(['Hello Rasoi Republic, I’d like to enquire about a visit.','',...lines,'',' .Please confirm availability and share the details.'].join('\n')));
 };
 let current=0, timer, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const backgrounds=restaurant.slides.map((slide,i)=>{
